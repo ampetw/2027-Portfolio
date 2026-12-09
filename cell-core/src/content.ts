@@ -3,6 +3,7 @@ export const CONTENT = {
   brand: "Amelie Carrillo",
   title: { line1: "Hi! My name is", line2: "Amelie" },
   nav: [
+    { label: "Work", href: "#work" },
     { label: "Play", href: "#play" },
     { label: "About", href: "#about" },
   ],

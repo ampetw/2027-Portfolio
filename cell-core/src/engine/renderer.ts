@@ -76,7 +76,10 @@ export function createRenderer(canvas: HTMLCanvasElement, sphereCount: number, p
   /** Matches the drawing buffer to the canvas (DPR capped at 1.75, times the adaptive quality). */
   function resize(quality: number) {
     const dpr = Math.min(window.devicePixelRatio || 1, 1.75) * quality;
-    const w = Math.max(2, Math.round(canvas.clientWidth * dpr)), h = Math.max(2, Math.round(canvas.clientHeight * dpr));
+    const vv = window.visualViewport;
+    const cssW = Math.max(canvas.clientWidth || 0, vv?.width ?? 0, window.innerWidth || 0);
+    const cssH = Math.max(canvas.clientHeight || 0, vv?.height ?? 0, window.innerHeight || 0);
+    const w = Math.max(2, Math.round(cssW * dpr)), h = Math.max(2, Math.round(cssH * dpr));
     if (w === W && h === H) return;
     W = canvas.width = w; H = canvas.height = h; GW = Math.max(2, W >> 2); GH = Math.max(2, H >> 2);
     if (rt) {

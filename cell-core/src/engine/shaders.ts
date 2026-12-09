@@ -57,7 +57,7 @@ export const BG_FS = HEAD + `
   float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main(){
     vec2 q = vec2((vUv.x - .5) * uAspect, vUv.y);
-    vec3 top = vec3(1.0, .973, .941), mid = vec3(.839, .922, .973);
+    vec3 top = vec3(1.0, .992, .976), mid = vec3(.839, .922, .973);
     vec3 c = mix(mid, top, smoothstep(.05, 1., q.y));
     float g = exp(-pow(length(vec2(q.x * .50, q.y + .30)) * 1.42, 2.2));
     c = mix(c, vec3(.55, .85, .97), clamp(g * 1.2, 0., 1.) * .28);            // soft cyan floor wash

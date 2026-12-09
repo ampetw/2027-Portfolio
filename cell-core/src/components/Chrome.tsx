@@ -7,9 +7,10 @@ const d = (n: number) => ({ "--d": n }) as CSSProperties;
 type Props = {
   onHome: () => void;
   onPlay: () => void;
+  onWork: () => void;
 };
 
-export function Chrome({ onHome, onPlay }: Props) {
+export function Chrome({ onHome, onPlay, onWork }: Props) {
   return (
     <header className="chrome">
       <button type="button" className="brand rise" style={d(0)} onClick={onHome} aria-label={`${CONTENT.brand} — home`}>
@@ -19,7 +20,9 @@ export function Chrome({ onHome, onPlay }: Props) {
         <ul>
           {CONTENT.nav.map((l) => (
             <li key={l.href}>
-              {l.href === "#play" ? (
+              {l.href === "#work" ? (
+                <a href={l.href} onClick={(e) => { e.preventDefault(); onWork(); }}>{l.label}</a>
+              ) : l.href === "#play" ? (
                 <a href={l.href} onClick={(e) => { e.preventDefault(); onPlay(); }}>{l.label}</a>
               ) : (
                 <a href={l.href}>{l.label}</a>

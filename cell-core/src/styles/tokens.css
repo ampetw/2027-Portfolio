@@ -1,6 +1,6 @@
 :root {
   /* Soft daylight palette (CSS + WebGL config share the same intent) */
-  --cream:  #FFF8F0;
+  --cream:  #FFFDF9; /* lighter cream */
   --sky:    #D6EBF8; /* lighter blue */
   --ink:    #E85A3C; /* orange-red type */
   --yellow: #F5E06A;
