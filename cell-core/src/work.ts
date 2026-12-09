@@ -8,12 +8,6 @@ export type WorkItem = {
 
 export const WORK: readonly WorkItem[] = [
   {
-    id: "energi",
-    title: "Energi — probiotic energy shots",
-    kind: "image",
-    src: "./works/energi-sky.jpg",
-  },
-  {
     id: "jumbotron-1",
     title: "LA Sparks — jumbotron animation",
     kind: "video",
@@ -28,8 +22,14 @@ export const WORK: readonly WorkItem[] = [
   {
     id: "amelies-world",
     title: "Amelie's World",
+    kind: "video",
+    src: "./works/amelies-world.mp4",
+  },
+  {
+    id: "energi",
+    title: "Energi — probiotic energy shots",
     kind: "image",
-    src: "./works/amelies-world.jpg",
+    src: "./works/energi-sky.jpg",
   },
   {
     id: "piano-keys",
