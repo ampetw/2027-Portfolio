@@ -1,0 +1,19 @@
+:root {
+  /* Electric Candy: the palette the WebGL scene uses too (src/engine/config.ts → PALETTE) */
+  --indigo: #7954F5;
+  --violet: #B76CF4;
+  --pink:   #F46AC5;
+  --peach:  #8CD1F7; /* light blue accent (replaces prior peach) */
+  --cream:  #FCE3F3;
+  --night:  #07061A;
+  --night-2: #15133F;
+
+  --pad: 28px;
+  --copy-x: calc(75% + 7px);                                   /* left edge of the body copy */
+  --gap: clamp(28px, 5.5vw, 79px);
+  --copy-w: min(320px, calc(28vw - 7px - var(--pad)));         /* one width for both text blocks */
+  --sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
