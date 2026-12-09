@@ -116,3 +116,19 @@
   .work-card:focus-visible::before { transform: translateY(0); }
   .work-card:focus-visible .work-title { opacity: 1; transform: none; }
 }
+
+/* Play: same grid, no hover title slide */
+.play-card {
+  pointer-events: none;
+}
+.play-card::before,
+.play .work-card::before {
+  content: none;
+  display: none;
+}
+.play-card:hover::before,
+.play-card:focus-visible::before,
+.play .work-card:hover::before,
+.play .work-card:focus-visible::before {
+  transform: none;
+}

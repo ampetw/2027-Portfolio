@@ -50,3 +50,4 @@ export const WORK: readonly WorkItem[] = [
     src: "./works/fuse-typeface.png",
   },
 ];
+

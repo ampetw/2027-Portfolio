@@ -3,14 +3,9 @@
   top: calc(var(--pad) + var(--safe-top));
   left: calc(var(--pad) + var(--safe-left));
   right: calc(var(--pad) + var(--safe-right));
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
+  display: flex; align-items: center; justify-content: space-between;
   pointer-events: none;
 }
-.chrome-start { justify-self: start; }
-.chrome-mid { justify-self: center; text-align: center; }
-.chrome-end { justify-self: end; }
 .chrome .brand, .chrome .nav, .chrome a, .chrome button { pointer-events: auto; }
 
 .brand {
@@ -23,27 +18,27 @@
   padding: 4px 0;
 }
 
-/* Fixed header center label (Works) — stays put while the grid scrolls */
-.page-title {
-  margin: 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(32px, calc(2.2vw + 10pt), 42px);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
 .nav ul { display: flex; gap: 28px; list-style: none; }
-.nav li a { position: relative; display: block; padding-bottom: 4px; }
+.nav li a {
+  position: relative;
+  display: block;
+  padding-bottom: 4px;
+  transition: color .35s var(--ease-out);
+}
 .nav li a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--ink);
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor;
   transform: scaleX(0); transform-origin: right;            /* leaves to the right */
   transition: transform .45s var(--ease-io);
 }
 .nav li a:hover::after, .nav li a:focus-visible::after { transform: scaleX(1); transform-origin: left; }   /* enters from the left */
+.nav li a.is-active {
+  color: var(--cyan);
+}
+.nav li a.is-active::after {
+  background: var(--cyan);
+  transform: scaleX(1);
+  transform-origin: left;
+}
 
 .hero {
   position: relative;
