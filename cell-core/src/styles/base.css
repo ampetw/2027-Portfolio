@@ -5,7 +5,6 @@ html {
   min-height: 100%;
   min-height: 100dvh;
   min-height: -webkit-fill-available;
-  /* cream → light blue; attachment fixed is unreliable on iOS, so we also paint via #stage */
   background: linear-gradient(180deg, var(--cream) 0%, var(--sky) 100%);
   background-color: var(--cream);
 }
@@ -21,7 +20,8 @@ body {
   font-size: 14px;
   letter-spacing: -0.03em;
   -webkit-font-smoothing: antialiased;
-  background: transparent;
+  /* solid cream so iOS safe-area letterboxing is never pure white */
+  background: var(--cream);
   overflow: hidden;
 }
 body.work {
@@ -35,26 +35,31 @@ body.work {
   min-height: 100%;
   min-height: 100dvh;
   min-height: -webkit-fill-available;
+  background: transparent;
 }
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
-/* WebGL stage: edge-to-edge on every viewport, including phones */
+/*
+  WebGL stage: cover the full layout viewport, including iPhone notch / home-indicator
+  regions when viewport-fit=cover is set.
+*/
 #stage {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  min-width: 100%;
-  min-height: 100%;
-  min-height: 100dvh;
-  min-height: -webkit-fill-available;
   z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  /* pad outward so nothing peeks as a white strip on notched phones */
+  top: calc(0px - var(--safe-top));
+  left: calc(0px - var(--safe-left));
+  width: calc(100vw + var(--safe-left) + var(--safe-right));
+  height: calc(100dvh + var(--safe-top) + var(--safe-bottom));
+  min-height: calc(100dvh + var(--safe-top) + var(--safe-bottom));
   display: block;
   touch-action: none;
   pointer-events: none;

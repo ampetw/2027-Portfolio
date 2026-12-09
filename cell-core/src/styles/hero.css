@@ -1,5 +1,8 @@
 .chrome {
-  position: fixed; z-index: 20; top: var(--pad); left: var(--pad); right: var(--pad);
+  position: fixed; z-index: 20;
+  top: calc(var(--pad) + var(--safe-top));
+  left: calc(var(--pad) + var(--safe-left));
+  right: calc(var(--pad) + var(--safe-right));
   display: flex; align-items: center; justify-content: space-between;
   pointer-events: none;
 }

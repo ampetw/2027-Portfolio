@@ -1,7 +1,7 @@
 :root {
-  /* Soft daylight palette (CSS + WebGL config share the same intent) */
-  --cream:  #FFFDF9; /* lighter cream */
-  --sky:    #D6EBF8; /* lighter blue */
+  /* Soft daylight palette — slightly more saturated cream + sky */
+  --cream:  #FFF0E0;
+  --sky:    #9FD0F2;
   --ink:    #E85A3C; /* orange-red type */
   --yellow: #F5E06A;
   --mint:   #A8E88A;
@@ -13,6 +13,10 @@
   --peach:  #E85A3C;
 
   --pad: 28px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
   --copy-x: calc(75% + 7px);                                   /* left edge of the body copy */
   --gap: clamp(28px, 5.5vw, 79px);
   --copy-w: min(320px, calc(28vw - 7px - var(--pad)));         /* one width for both text blocks */

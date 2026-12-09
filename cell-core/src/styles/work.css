@@ -9,7 +9,11 @@
   min-height: 100vh;
   min-height: 100dvh;
   min-height: -webkit-fill-available;
-  padding: calc(var(--pad) + 52px) var(--pad) calc(var(--pad) + 32px);
+  padding:
+    calc(var(--pad) + 52px + var(--safe-top))
+    calc(var(--pad) + var(--safe-right))
+    calc(var(--pad) + 32px + var(--safe-bottom))
+    calc(var(--pad) + var(--safe-left));
   background: transparent;
   animation: workIn .7s var(--ease-out) both;
 }

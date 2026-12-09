@@ -7,7 +7,7 @@ export const PALETTE = {
   turq: [0.31, 0.80, 0.77],
   coral: [0.91, 0.35, 0.24], // orange-red
   cyan: [0.36, 0.78, 0.96],
-  cream: [1.0, 0.992, 0.976],
+  cream: [1.0, 0.941, 0.878],
 } as const satisfies Record<string, RGB>;
 
 export const CFG = {
