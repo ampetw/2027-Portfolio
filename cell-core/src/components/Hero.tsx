@@ -24,7 +24,7 @@ export function Hero({ leaving, onExplore }: Props) {
           <p>{c.copy}</p>
           <button className="cta" type="button" onClick={onExplore}>
             {c.cta.label}
-            <svg viewBox="0 0 9 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.351562 2.55172H8.03156V10M8.03156 2.55172L0.351562 10M0.351562 0.5H8.35156" stroke="white" /></svg>
+            <svg viewBox="0 0 9 11" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.351562 2.55172H8.03156V10M8.03156 2.55172L0.351562 10M0.351562 0.5H8.35156" stroke="currentColor" /></svg>
             <span className="rule" />
           </button>
         </div>

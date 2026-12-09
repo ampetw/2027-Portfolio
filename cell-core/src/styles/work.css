@@ -35,6 +35,7 @@
 }
 
 .work-card {
+  position: relative;
   break-inside: avoid;
   page-break-inside: avoid;
   display: block;
@@ -45,8 +46,9 @@
   padding: 0;
   overflow: hidden;
   border-radius: 4px;
-  background: rgba(255, 255, 255, .04);
-  border: 1px solid rgba(255, 255, 255, .12);
+  background: transparent;
+  border: 0;
+  outline: none;
 }
 
 .work-card img,
@@ -55,12 +57,46 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  background: #0a0920;
+  background: transparent;
+  transition: filter .35s var(--ease-out), transform .45s var(--ease-out);
 }
 
-.work-card figcaption {
-  padding: 12px 14px 14px;
-  font-size: 12px;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
+.work-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 2.4vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--cream) 55%, transparent);
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity .35s var(--ease-out), transform .35s var(--ease-out);
+}
+
+.work-card:hover img,
+.work-card:hover video,
+.work-card:focus-visible img,
+.work-card:focus-visible video {
+  filter: brightness(.92);
+}
+
+.work-card:hover .work-title,
+.work-card:focus-visible .work-title {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .work-card:focus-visible .work-title { opacity: 1; transform: none; }
 }

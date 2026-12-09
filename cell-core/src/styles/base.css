@@ -2,19 +2,18 @@
 
 html {
   min-height: 100%;
-  /* fixed so the night ground never ends when the page scrolls */
-  background:
-    radial-gradient(120% 70% at 50% 115%, var(--indigo) 0%, rgba(121, 84, 245, 0) 70%),
-    linear-gradient(var(--night), var(--night-2));
+  /* cream white → light blue, fixed through scroll */
+  background: linear-gradient(180deg, var(--cream) 0%, var(--sky) 100%);
   background-attachment: fixed;
-  background-color: var(--night);
+  background-color: var(--cream);
 }
 
 body {
   min-height: 100%;
   min-height: 100dvh;
-  color: #fff;
+  color: var(--ink);
   font-family: var(--sans);
+  font-weight: 500; /* DM Sans Medium */
   font-variation-settings: "opsz" 14;
   font-size: 14px;
   letter-spacing: -0.03em;
@@ -36,7 +35,7 @@ body.work {
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 1px solid var(--cream); outline-offset: 4px; }
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
 /* WebGL stage: pinned to the viewport so sparks stay behind every scroll position */
 #stage {

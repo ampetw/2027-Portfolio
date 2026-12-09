@@ -98,7 +98,7 @@ export function createRenderer(canvas: HTMLCanvasElement, sphereCount: number, p
 
   function draw(S: Frame) {
     if (!rt) return;
-    const { aspect, tanH, eye, focus, R, view, proj, inst, time, partT } = S, burstS = S.burst;
+    const { aspect, tanH, eye, focus, R, view, proj, inst, time, partT } = S, burstS = S.burst, heartS = S.heart;
 
     /* 1 — scene (multisampled) */
     gl.bindFramebuffer(gl.FRAMEBUFFER, rt.ms); gl.viewport(0, 0, W, H);
@@ -121,7 +121,7 @@ export function createRenderer(canvas: HTMLCanvasElement, sphereCount: number, p
     gl.useProgram(progPart.p);
     gl.uniformMatrix4fv(progPart.u.uView, false, view); gl.uniformMatrix4fv(progPart.u.uProj, false, proj);
     gl.uniform1f(progPart.u.uT, partT); gl.uniform1f(progPart.u.uTime, time); gl.uniform1f(progPart.u.uPx, H * 0.5 / tanH);
-    gl.uniform1f(progPart.u.uFocus, focus); gl.uniform1f(progPart.u.uBurst, burstS);
+    gl.uniform1f(progPart.u.uFocus, focus); gl.uniform1f(progPart.u.uBurst, burstS); gl.uniform1f(progPart.u.uHeart, heartS);
     gl.bindVertexArray(vaoPart); gl.drawArrays(gl.POINTS, 0, particleCount);
     gl.depthMask(true); gl.disable(gl.DEPTH_TEST);
 

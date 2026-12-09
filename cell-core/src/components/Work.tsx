@@ -1,12 +1,12 @@
 import { WORK } from "../work";
 
-// Equal-width column grid; each piece keeps its full aspect ratio (nothing cropped).
+// Equal-width column grid; titles appear centered on hover (Instrument Serif / Amelie face).
 export function Work() {
   return (
     <section className="work" aria-label="Selected work">
       <div className="work-rail">
         {WORK.map((item) => (
-          <figure key={item.id} className="work-card">
+          <figure key={item.id} className="work-card" tabIndex={0}>
             {item.kind === "video" ? (
               <video
                 src={item.src}
@@ -20,7 +20,7 @@ export function Work() {
             ) : (
               <img src={item.src} alt={item.title} loading="lazy" />
             )}
-            <figcaption>{item.title}</figcaption>
+            <figcaption className="work-title">{item.title}</figcaption>
           </figure>
         ))}
       </div>

@@ -33,16 +33,16 @@ export const SPHERE_FS = HEAD + `
     vec3 N = normalize(vN), V = normalize(uCam - vW);
     vec3 L = normalize(vec3(-.42, .82, .52));
     float wrap = dot(N, L) * .5 + .5;
-    // soft matte body: lit side keeps the swatch, shadow side drifts to indigo
-    vec3 shade = mix(vec3(.50, .36, .92), vCol, .58) * .80;
+    // soft matte body: lit side keeps the swatch, shadow drifts toward sky blue
+    vec3 shade = mix(vec3(.55, .78, .92), vCol, .58) * .88;
     vec3 col = mix(shade, vCol, smoothstep(-.06, .52, wrap));
     col += vCol * (N.y * .5 + .5) * .05;
     float fres = pow(1. - max(dot(N, V), 0.), 3.);
-    col += fres * vec3(.95, .72, .86) * .10;
+    col += fres * vec3(.95, .90, .82) * .10;
     col += pow(max(dot(N, normalize(L + V)), 0.), 28.) * .10;
     col += vCol * vHeat * .06;                                  // awakened spheres glow from within
     float far = smoothstep(uFocus + 1.2, uFocus + 6.5, vDist);
-    col = mix(col, vec3(.20, .18, .50), far * .38);              // depth haze
+    col = mix(col, vec3(.72, .86, .95), far * .38);              // depth haze into light blue
     float coc = clamp((abs(vDist - uFocus) - .8) / 3.2, 0., 1.);
     o = vec4(col, coc);
   }`;
@@ -51,18 +51,18 @@ export const GLOW_FS = HEAD + `
   out vec4 o;
   void main(){ o = vec4(vCol * vHeat * vHeat * .7, 1.); }`;
 
-/* background */
+/* background — cream white at the top into light blue */
 export const BG_FS = HEAD + `
   in vec2 vUv; uniform float uAspect; uniform float uBurst; out vec4 o;
   float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   void main(){
     vec2 q = vec2((vUv.x - .5) * uAspect, vUv.y);
-    vec3 top = vec3(.027, .024, .090), mid = vec3(.075, .070, .235);
-    vec3 c = mix(mid, top, smoothstep(.15, 1., q.y));
+    vec3 top = vec3(1.0, .973, .941), mid = vec3(.839, .922, .973);
+    vec3 c = mix(mid, top, smoothstep(.05, 1., q.y));
     float g = exp(-pow(length(vec2(q.x * .50, q.y + .30)) * 1.42, 2.2));
-    c = mix(c, vec3(.475, .329, .961), clamp(g * 1.5, 0., 1.) * .84);            // indigo floor glow
-    c += vec3(.718, .424, .957) * .14 * exp(-pow((q.y + .02) * 3.4, 2.)) * exp(-q.x * q.x * .55);  // violet horizon
-    c += vec3(.957, .416, .773) * (.04 + .10 * uBurst) * exp(-pow((q.y + .08) * 5., 2.)) * exp(-q.x * q.x * .9);
+    c = mix(c, vec3(.55, .85, .97), clamp(g * 1.2, 0., 1.) * .28);            // soft cyan floor wash
+    c += vec3(.45, .85, .88) * .08 * exp(-pow((q.y + .02) * 3.4, 2.)) * exp(-q.x * q.x * .55);  // light turquoise horizon
+    c += vec3(.91, .35, .24) * (.02 + .08 * uBurst) * exp(-pow((q.y + .08) * 5., 2.)) * exp(-q.x * q.x * .9);
     c += (h(gl_FragCoord.xy) - .5) / 255.;
     o = vec4(c, 0.);
   }`;
@@ -73,7 +73,7 @@ export const PART_VS = HEAD + `
   layout(location=1) in vec3 aE2;
   layout(location=2) in vec4 aPar;       // radius, phase, speed, seed
   layout(location=3) in vec3 aMisc;      // size, tone, wobble
-  uniform mat4 uView, uProj; uniform float uT, uPx, uFocus, uBurst, uTime;
+  uniform mat4 uView, uProj; uniform float uT, uPx, uFocus, uBurst, uTime, uHeart;
   out vec4 vCol;
   void main(){
     float a = aPar.y + uT * aPar.z, s = aPar.w * 6.2831;
@@ -86,9 +86,15 @@ export const PART_VS = HEAD + `
     gl_PointSize = max(px, 1.5);
     float tw = .65 + .35 * sin(uTime * (1. + aPar.w * 2.) + s * 3.);
     float alpha = min(1., px / 1.5) * tw * (.95 + .8 * uBurst) / (blur * blur);
-    vec3 c = aMisc.y < .50 ? vec3(.55, .82, .97)
-           : aMisc.y < .78 ? vec3(.957, .416, .773)
-           : aMisc.y < .92 ? vec3(.988, .890, .953) : vec3(.718, .424, .957);
+    // yellow, light green, turquoise, orange-red, cyan blue
+    vec3 c = aMisc.y < .20 ? vec3(.96, .88, .42)
+           : aMisc.y < .40 ? vec3(.66, .91, .54)
+           : aMisc.y < .60 ? vec3(.31, .80, .77)
+           : aMisc.y < .80 ? vec3(.91, .35, .24)
+                           : vec3(.36, .78, .96);
+    // heart formation: wash particles toward pink
+    vec3 pink = vec3(.96, .48, .78);
+    c = mix(c, pink, uHeart * (.62 + .28 * aMisc.y));
     vCol = vec4(c, alpha);
     gl_Position = uProj * v;
   }`;

@@ -19,7 +19,7 @@ export interface Input {
 export interface Frame {
   aspect: number; tanH: number; eye: Vec3; focus: number; R: Float32Array; burst: number;
   view: Float32Array; proj: Float32Array; inst: Float32Array; time: number; partT: number;
-  showSpheres: boolean;
+  showSpheres: boolean; heart: number;
 }
 
 export type Sim = ReturnType<typeof createSim>;
@@ -165,8 +165,8 @@ export function createSim(rnd: () => number, reduced: boolean, input: Input) {
 
   /* ───────────── one step ───────────── */
   const view = new Float32Array(16), proj = new Float32Array(16), inst = new Float32Array(N * STRIDE);
-  let time = 0, partT = 0, burstS = 0, age = 0;
-  const S: Frame = { aspect: 1, tanH: 1, eye: [0, 0, 10], focus: 10, R: rot3(0, 0, 0), burst: 0, view, proj, inst, time: 0, partT: 0, showSpheres: true };
+  let time = 0, partT = 0, burstS = 0, heartS = 1, age = 0; // start on heart
+  const S: Frame = { aspect: 1, tanH: 1, eye: [0, 0, 10], focus: 10, R: rot3(0, 0, 0), burst: 0, view, proj, inst, time: 0, partT: 0, showSpheres: true, heart: 1 };
   const ptr = input.ptr;
 
   function placeCamera(rawDt: number, W: number, H: number) {
@@ -196,6 +196,7 @@ export function createSim(rnd: () => number, reduced: boolean, input: Input) {
   function step(dt: number, rawDt: number, now: number, W: number, H: number): number {
     const burst = (!ambient && (input.holdKey || input.holdPtr)) ? 1 : 0;
     burstS += (burst - burstS) * (1 - Math.exp(-dt * (burst ? 3.2 : 1.6)));
+    heartS += ((form === 0 ? 1 : 0) - heartS) * (1 - Math.exp(-dt * 2.8));
     time += dt; age += dt;
     partT += dt * (1 + 5 * burstS);
 
@@ -205,7 +206,7 @@ export function createSim(rnd: () => number, reduced: boolean, input: Input) {
     /* ambient work-page mode: only background particles keep moving */
     if (ambient) {
       S.aspect = aspect; S.tanH = tanH; S.eye = eye; S.focus = focus; S.R = R; S.burst = burstS;
-      S.time = time; S.partT = partT; S.showSpheres = false;
+      S.time = time; S.partT = partT; S.showSpheres = false; S.heart = heartS;
       return 0;
     }
 
@@ -300,7 +301,7 @@ export function createSim(rnd: () => number, reduced: boolean, input: Input) {
       inst[q + 10] = Math.max(h, b * 0.5);
     }
     S.aspect = aspect; S.tanH = tanH; S.eye = eye; S.focus = focus; S.R = R; S.burst = burstS; S.time = time; S.partT = partT;
-    S.showSpheres = true;
+    S.showSpheres = true; S.heart = heartS;
     return clamp(sum / N, 0, 1);
   }
 

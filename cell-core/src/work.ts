@@ -1,4 +1,4 @@
-// Portfolio pieces shown in the work grid.
+// Portfolio pieces shown in the work grid (files live in public/works).
 export type WorkItem = {
   id: string;
   title: string;
@@ -11,12 +11,36 @@ export const WORK: readonly WorkItem[] = [
     id: "energi",
     title: "Energi — probiotic energy shots",
     kind: "image",
-    src: "./work/energi-sky.jpg",
+    src: "./works/energi-sky.jpg",
   },
   {
     id: "jumbotron-1",
     title: "LA Sparks — jumbotron animation",
     kind: "video",
-    src: "./work/jumbotron-animation-1.mp4",
+    src: "./works/jumbotron-animation-1.mp4",
+  },
+  {
+    id: "kpda-showcase",
+    title: "KPDA — 2024 Dance Showcase",
+    kind: "image",
+    src: "./works/kpda-showcase.png",
+  },
+  {
+    id: "amelies-world",
+    title: "Amelie's World",
+    kind: "image",
+    src: "./works/amelies-world.jpg",
+  },
+  {
+    id: "piano-keys",
+    title: "Piano Keys",
+    kind: "image",
+    src: "./works/piano-keys.png",
+  },
+  {
+    id: "magazine-spread",
+    title: "Magazine Spread",
+    kind: "image",
+    src: "./works/magazine-spread.jpg",
   },
 ];

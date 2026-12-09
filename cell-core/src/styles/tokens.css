@@ -1,12 +1,16 @@
 :root {
-  /* Electric Candy: the palette the WebGL scene uses too (src/engine/config.ts → PALETTE) */
+  /* Soft daylight palette (CSS + WebGL config share the same intent) */
+  --cream:  #FFF8F0;
+  --sky:    #D6EBF8; /* lighter blue */
+  --ink:    #E85A3C; /* orange-red type */
+  --yellow: #F5E06A;
+  --mint:   #A8E88A;
+  --turq:   #4ECDC4;
+  --cyan:   #5BC8F5;
   --indigo: #7954F5;
   --violet: #B76CF4;
   --pink:   #F46AC5;
-  --peach:  #8CD1F7; /* light blue accent (replaces prior peach) */
-  --cream:  #FCE3F3;
-  --night:  #07061A;
-  --night-2: #15133F;
+  --peach:  #E85A3C;
 
   --pad: 28px;
   --copy-x: calc(75% + 7px);                                   /* left edge of the body copy */
