@@ -5,19 +5,25 @@ import { CONTENT } from "../content";
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
 
 type Props = {
+  page: "hero" | "work" | "about";
   onHome: () => void;
   onPlay: () => void;
   onWork: () => void;
   onAbout: () => void;
 };
 
-export function Chrome({ onHome, onPlay, onWork, onAbout }: Props) {
+export function Chrome({ page, onHome, onPlay, onWork, onAbout }: Props) {
   return (
     <header className="chrome">
-      <button type="button" className="brand rise" style={d(0)} onClick={onHome} aria-label={`${CONTENT.brand} — home`}>
-        {CONTENT.brand}
-      </button>
-      <nav className="nav rise" style={d(0)} aria-label="Primary">
+      <div className="chrome-start">
+        <button type="button" className="brand rise" style={d(0)} onClick={onHome} aria-label={`${CONTENT.brand} — home`}>
+          {CONTENT.brand}
+        </button>
+      </div>
+      <div className="chrome-mid" aria-hidden={page !== "work"}>
+        {page === "work" && <p className="page-title">Works</p>}
+      </div>
+      <nav className="chrome-end nav rise" style={d(0)} aria-label="Primary">
         <ul>
           {CONTENT.nav.map((l) => {
             const go =

@@ -24,10 +24,12 @@ body {
   background: var(--cream);
   overflow: hidden;
 }
-body.work,
-body.about {
+body.work {
   overflow-x: hidden;
   overflow-y: auto;
+}
+body.about {
+  overflow: hidden;
 }
 
 #root {

@@ -12,6 +12,7 @@ export function About() {
         />
       </figure>
       <div className="about-copy">
+        <h2 className="about-heading">{CONTENT.aboutHeading}</h2>
         <p>{CONTENT.about}</p>
         <ul className="about-links">
           {CONTENT.links.map((link) => (

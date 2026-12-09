@@ -8,6 +8,7 @@ export const CONTENT = {
     { label: "About", href: "#about" },
   ],
   copy: "I am a multidisciplinary graphic design student interested in exploring different ways culture can connect with design and exploring different ways to create meaningful experiences!",
+  aboutHeading: "Hi! I’m Amelie",
   about:
     "I’m a junior majoring in graphic design and minoring in geography and industrial design @ UTK! I’m interested in exploring the intersection between, culture, design, and identity. Currently, I’m a freelancer for multicultural organizations around the University of Tennessee and work as a staff designer for the Daily Beacon. Outside of design, you can find me playing the piano, working out, and baking matcha cookies!",
   links: [

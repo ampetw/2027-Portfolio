@@ -10,7 +10,7 @@
   min-height: 100dvh;
   min-height: -webkit-fill-available;
   padding:
-    calc(var(--pad) + 52px + var(--safe-top))
+    calc(var(--pad) + 64px + var(--safe-top))
     calc(var(--pad) + var(--safe-right))
     calc(var(--pad) + 32px + var(--safe-bottom))
     calc(var(--pad) + var(--safe-left));

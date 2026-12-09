@@ -64,7 +64,7 @@ export default function App() {
   return (
     <>
       <canvas id="stage" ref={canvas} aria-hidden="true" />
-      <Chrome onHome={goHome} onPlay={goHome} onWork={goWork} onAbout={goAbout} />
+      <Chrome page={page} onHome={goHome} onPlay={goHome} onWork={goWork} onAbout={goAbout} />
       {page === "hero" && <Hero leaving={leaving} onExplore={goWork} />}
       {page === "work" && <Work />}
       {page === "about" && <About />}

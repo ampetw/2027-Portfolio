@@ -3,9 +3,14 @@
   top: calc(var(--pad) + var(--safe-top));
   left: calc(var(--pad) + var(--safe-left));
   right: calc(var(--pad) + var(--safe-right));
-  display: flex; align-items: center; justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   pointer-events: none;
 }
+.chrome-start { justify-self: start; }
+.chrome-mid { justify-self: center; text-align: center; }
+.chrome-end { justify-self: end; }
 .chrome .brand, .chrome .nav, .chrome a, .chrome button { pointer-events: auto; }
 
 .brand {
@@ -16,6 +21,19 @@
   letter-spacing: -0.04em;
   line-height: 1;
   padding: 4px 0;
+}
+
+/* Fixed header center label (Works) — stays put while the grid scrolls */
+.page-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(32px, calc(2.2vw + 10pt), 42px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
 }
 
 .nav ul { display: flex; gap: 28px; list-style: none; }

@@ -1,20 +1,26 @@
-/* About: large portrait left (screen-tall with margins), bio right. */
+/* About: large portrait left (screen-tall with margins), bio right. Locked viewport — no scroll. */
 
 .about {
-  --about-top: calc(var(--pad) + 72px + var(--safe-top));
-  --about-bottom: calc(var(--pad) + 40px + var(--safe-bottom));
+  --about-nudge: calc(0.6667in - 0.5cm);
+  --about-top: calc(var(--pad) + 72px + var(--safe-top) - var(--about-nudge));
+  --about-bottom: calc(var(--pad) + 40px + var(--safe-bottom) + var(--about-nudge));
   --about-gap: clamp(28px, 5vw, 64px);
+  --about-photo-h: calc(100dvh - var(--about-top) - var(--about-bottom));
+  --about-heading-size: clamp(36px, 4.2vw, 64px);
+  --about-body-size: clamp(16px, 1.55vw, 22px);
+  --about-link-size: clamp(15px, 1.35vw, 18px);
   position: relative;
   z-index: 10;
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  min-height: -webkit-fill-available;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: var(--about-gap);
   padding:
     var(--about-top)
@@ -31,22 +37,37 @@
 
 .about-photo {
   margin: 0;
-  height: calc(100dvh - var(--about-top) - var(--about-bottom));
-  max-height: calc(100dvh - var(--about-top) - var(--about-bottom));
+  height: var(--about-photo-h);
+  max-height: var(--about-photo-h);
 }
 .about-photo img {
   display: block;
   height: 100%;
   width: auto;
+  max-width: min(46vw, 520px);
+  max-height: 100%;
+  object-fit: contain;
+  object-position: top left;
   border-radius: 4px;
 }
 
 .about-copy {
   max-width: 36rem;
   justify-self: start;
+  padding-top: 0;
+  min-width: 0;
+}
+.about-heading {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--about-heading-size);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 .about-copy p {
-  font-size: clamp(16px, 1.55vw, 22px);
+  font-size: var(--about-body-size);
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.03em;
@@ -65,7 +86,7 @@
   position: relative;
   display: inline-block;
   padding-bottom: 5px;
-  font-size: clamp(15px, 1.35vw, 18px);
+  font-size: var(--about-link-size);
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.2;
@@ -94,22 +115,123 @@
   transform-origin: left;
 }
 
-@media (max-width: 860px) {
+/* Large tablet / small laptop — slightly tighter image + type */
+@media (max-width: 1200px) {
   .about {
+    --about-gap: clamp(20px, 3.5vw, 40px);
+    --about-heading-size: clamp(32px, 3.8vw, 52px);
+    --about-body-size: clamp(15px, 1.45vw, 19px);
+    --about-link-size: clamp(14px, 1.25vw, 17px);
+  }
+  .about-photo img {
+    max-width: min(42vw, 440px);
+  }
+  .about-copy {
+    max-width: 32rem;
+  }
+  .about-links {
+    margin-top: 28px;
+  }
+}
+
+/* Tablet — stack image above copy so both stay readable */
+@media (max-width: 900px) {
+  .about {
+    --about-nudge: 0px;
+    --about-top: calc(var(--pad) + 64px + var(--safe-top));
+    --about-bottom: calc(var(--pad) + 20px + var(--safe-bottom));
+    --about-gap: 20px;
+    --about-photo-h: min(46dvh, 420px);
+    --about-heading-size: clamp(30px, 6vw, 44px);
+    --about-body-size: clamp(14px, 2.4vw, 17px);
+    --about-link-size: clamp(14px, 2.2vw, 16px);
     grid-template-columns: 1fr;
-    align-items: start;
-    gap: 28px;
+    align-content: start;
   }
   .about-photo {
-    height: auto;
-    max-height: none;
     width: 100%;
   }
   .about-photo img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: calc(100dvh - var(--about-top) - var(--about-bottom) - 120px);
-    object-fit: cover;
+    width: auto;
+    max-width: min(100%, 360px);
+    height: 100%;
+    max-height: var(--about-photo-h);
+    object-position: top center;
+  }
+  .about-copy {
+    max-width: 40rem;
+  }
+  .about-heading {
+    margin-bottom: 12px;
+  }
+  .about-copy p {
+    line-height: 1.4;
+  }
+  .about-links {
+    margin-top: 20px;
+    gap: 8px;
+  }
+}
+
+/* Phone — compact photo + denser type so the page stays lock-scroll */
+@media (max-width: 560px) {
+  .about {
+    --about-top: calc(var(--pad) + 56px + var(--safe-top));
+    --about-bottom: calc(var(--pad) + 16px + var(--safe-bottom));
+    --about-gap: 14px;
+    --about-photo-h: min(34dvh, 280px);
+    --about-heading-size: clamp(26px, 8.5vw, 34px);
+    --about-body-size: 13px;
+    --about-link-size: 13px;
+    padding-left: calc(20px + var(--safe-left));
+    padding-right: calc(20px + var(--safe-right));
+  }
+  .about-photo img {
+    max-width: min(100%, 260px);
+  }
+  .about-heading {
+    margin-bottom: 10px;
+  }
+  .about-copy p {
+    line-height: 1.35;
+  }
+  .about-links {
+    margin-top: 16px;
+    gap: 6px;
+  }
+  .about-link {
+    white-space: normal;
+  }
+}
+
+/* Short viewports (landscape phones / short windows) — shrink photo, keep type readable */
+@media (max-height: 700px) and (min-width: 901px) {
+  .about {
+    --about-nudge: 0px;
+    --about-top: calc(var(--pad) + 48px + var(--safe-top));
+    --about-bottom: calc(var(--pad) + 20px + var(--safe-bottom));
+    --about-heading-size: clamp(28px, 3.6vw, 44px);
+    --about-body-size: clamp(13px, 1.3vw, 16px);
+    --about-link-size: clamp(13px, 1.2vw, 15px);
+  }
+  .about-photo img {
+    max-width: min(38vw, 380px);
+  }
+  .about-links {
+    margin-top: 18px;
+    gap: 6px;
+  }
+}
+
+@media (max-height: 640px) and (max-width: 900px) {
+  .about {
+    --about-photo-h: min(28dvh, 200px);
+    --about-heading-size: clamp(22px, 5vw, 28px);
+    --about-body-size: 12px;
+    --about-link-size: 12px;
+    --about-gap: 10px;
+  }
+  .about-links {
+    margin-top: 10px;
   }
 }
