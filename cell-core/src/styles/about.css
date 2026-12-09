@@ -1,0 +1,115 @@
+/* About: large portrait left (screen-tall with margins), bio right. */
+
+.about {
+  --about-top: calc(var(--pad) + 72px + var(--safe-top));
+  --about-bottom: calc(var(--pad) + 40px + var(--safe-bottom));
+  --about-gap: clamp(28px, 5vw, 64px);
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--about-gap);
+  padding:
+    var(--about-top)
+    calc(var(--pad) + var(--safe-right))
+    var(--about-bottom)
+    calc(var(--pad) + var(--safe-left));
+  background: transparent;
+  animation: aboutIn .7s var(--ease-out) both;
+}
+@keyframes aboutIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.about-photo {
+  margin: 0;
+  height: calc(100dvh - var(--about-top) - var(--about-bottom));
+  max-height: calc(100dvh - var(--about-top) - var(--about-bottom));
+}
+.about-photo img {
+  display: block;
+  height: 100%;
+  width: auto;
+  border-radius: 4px;
+}
+
+.about-copy {
+  max-width: 36rem;
+  justify-self: start;
+}
+.about-copy p {
+  font-size: clamp(16px, 1.55vw, 22px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+
+.about-links {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.about-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 5px;
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.about-link .rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  overflow: hidden;
+}
+.about-link .rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s var(--ease-io);
+}
+.about-link:hover .rule::after,
+.about-link:focus-visible .rule::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 860px) {
+  .about {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 28px;
+  }
+  .about-photo {
+    height: auto;
+    max-height: none;
+    width: 100%;
+  }
+  .about-photo img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100dvh - var(--about-top) - var(--about-bottom) - 120px);
+    object-fit: cover;
+  }
+}

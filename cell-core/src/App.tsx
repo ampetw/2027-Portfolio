@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { About } from "./components/About";
 import { Chrome } from "./components/Chrome";
 import { Hero } from "./components/Hero";
 import { Work } from "./components/Work";
@@ -6,10 +7,12 @@ import { startHero } from "./engine/hero";
 
 const LEAVE_MS = 900;
 
-// WebGL stage stays mounted: leave scatters the shape spheres, then ambient sparkles keep running behind work.
+type Page = "hero" | "work" | "about";
+
+// WebGL stage stays mounted: leave scatters the shape spheres, then ambient sparkles keep running behind work/about.
 export default function App() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [page, setPage] = useState<"hero" | "work">("hero");
+  const [page, setPage] = useState<Page>("hero");
   const [leaving, setLeaving] = useState(false);
   const [sceneKey, setSceneKey] = useState(0);
 
@@ -20,6 +23,7 @@ export default function App() {
 
   useEffect(() => {
     document.body.classList.toggle("work", page === "work");
+    document.body.classList.toggle("about", page === "about");
     document.body.classList.toggle("leaving", leaving);
   }, [page, leaving]);
 
@@ -29,23 +33,41 @@ export default function App() {
     setSceneKey((k) => k + 1);
   }, []);
 
-  const goWork = useCallback(() => {
-    if (leaving || page === "work") return;
+  const leaveTo = useCallback((next: Exclude<Page, "hero">) => {
     setLeaving(true);
     window.__hero?.leave();
     window.setTimeout(() => {
       window.__hero?.ambient(true);
-      setPage("work");
+      setPage(next);
       setLeaving(false);
     }, LEAVE_MS);
-  }, [leaving, page]);
+  }, []);
+
+  const goWork = useCallback(() => {
+    if (leaving || page === "work") return;
+    if (page === "about") {
+      setPage("work");
+      return;
+    }
+    leaveTo("work");
+  }, [leaving, page, leaveTo]);
+
+  const goAbout = useCallback(() => {
+    if (leaving || page === "about") return;
+    if (page === "work") {
+      setPage("about");
+      return;
+    }
+    leaveTo("about");
+  }, [leaving, page, leaveTo]);
 
   return (
     <>
       <canvas id="stage" ref={canvas} aria-hidden="true" />
-      <Chrome onHome={goHome} onPlay={goHome} onWork={goWork} />
+      <Chrome onHome={goHome} onPlay={goHome} onWork={goWork} onAbout={goAbout} />
       {page === "hero" && <Hero leaving={leaving} onExplore={goWork} />}
       {page === "work" && <Work />}
+      {page === "about" && <About />}
     </>
   );
 }

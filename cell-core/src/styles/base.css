@@ -24,7 +24,8 @@ body {
   background: var(--cream);
   overflow: hidden;
 }
-body.work {
+body.work,
+body.about {
   overflow-x: hidden;
   overflow-y: auto;
 }

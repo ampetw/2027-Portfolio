@@ -8,6 +8,13 @@ export const CONTENT = {
     { label: "About", href: "#about" },
   ],
   copy: "I am a multidisciplinary graphic design student interested in exploring different ways culture can connect with design and exploring different ways to create meaningful experiences!",
+  about:
+    "I’m a junior majoring in graphic design and minoring in geography and industrial design @ UTK! I’m interested in exploring the intersection between, culture, design, and identity. Currently, I’m a freelancer for multicultural organizations around the University of Tennessee and work as a staff designer for the Daily Beacon. Outside of design, you can find me playing the piano, working out, and baking matcha cookies!",
+  links: [
+    { label: "kzk571@vols.utk.edu", href: "mailto:kzk571@vols.utk.edu" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/ameliecarrillo" },
+    { label: "Resume", href: "./about/Amelie_Carrillo_Resume.pdf" },
+  ],
   cta: { label: "Explore my work", href: "#work" },
   tools: {
     burst: { aria: "Hold for colour burst (or hold Space)", key: ["Hold ", "Space", " for colour burst"], touch: "Press & hold for colour burst" },
