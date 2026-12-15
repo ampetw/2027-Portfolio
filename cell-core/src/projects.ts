@@ -4,6 +4,10 @@ import { WORK } from "./work";
 export type ProjectMedia = {
   kind: "image" | "video";
   src: string;
+  /** Spans the full gallery width within page margins (breaks out of columns). */
+  span?: "full";
+  /** For split layout: which column this media belongs to. */
+  column?: "left" | "right";
 };
 
 export type ProjectLink = {
@@ -19,8 +23,8 @@ export type Project = {
   media: readonly ProjectMedia[];
   /** Optional links shown under the description (e.g. full video). */
   links?: readonly ProjectLink[];
-  /** full = page-width specimen; wide = slightly inset (e.g. visualizer gifs). */
-  layout?: "full" | "wide";
+  /** full = page-width; wide = inset; split = fixed two-column placement. */
+  layout?: "full" | "wide" | "split";
 };
 
 const DETAILS: Record<
@@ -31,7 +35,7 @@ const DETAILS: Record<
     description: string;
     media?: readonly ProjectMedia[];
     links?: readonly ProjectLink[];
-    layout?: "full" | "wide";
+    layout?: "full" | "wide" | "split";
   }
 > = {
   "jumbotron-1": {
@@ -95,29 +99,30 @@ const DETAILS: Record<
       { kind: "image", src: "./works/energi/grass.jpg" },
     ],
   },
-  "piano-keys": {
-    title: "Piano Keys",
-    date: "2025",
-    description:
-      "A typographic and illustrative study inspired by piano keys—pattern, rhythm, and musical structure.",
-  },
   "magazine-spread": {
     title: "Threaded Heritage: Asia",
     date: "2025",
     description:
       "An editorial magazine exploring Asian American identity and reconnecting with cultural roots through collage, photography, and layered typography.",
+    layout: "split",
     media: [
-      { kind: "image", src: "./works/threaded-heritage/poster.jpg" },
-      { kind: "image", src: "./works/threaded-heritage/cover.jpg" },
-      { kind: "image", src: "./works/threaded-heritage/newspaper.gif" },
+      { kind: "image", src: "./works/threaded-heritage/cover.jpg", column: "left" },
+      { kind: "image", src: "./works/threaded-heritage/newspaper.gif", column: "left" },
+      { kind: "image", src: "./works/threaded-heritage/poster.jpg", column: "right" },
     ],
   },
   "fuse-typeface": {
     title: "FUSE",
     date: "March 2025",
     description:
-      "FUSE is a modular typeface system built from interlocking forms—flexible, graphic, and designed for bold display use.",
-    layout: "full",
+      'This modular typeface conceptually represents the fusion of the Latin alphabet and a traditional Filipino script called baybayin by using modular elements of the translation of "fuse" in baybayin.',
+    media: [
+      { kind: "image", src: "./works/fuse/specimen.jpg" },
+      { kind: "image", src: "./works/fuse/hot-sauce.jpg" },
+      { kind: "image", src: "./works/fuse/magsama.jpg" },
+      { kind: "image", src: "./works/fuse/mango.jpg" },
+      { kind: "image", src: "./works/fuse/baybayin-process.jpg", span: "full" },
+    ],
   },
 };
 

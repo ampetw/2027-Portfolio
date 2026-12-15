@@ -14,6 +14,30 @@ export const PLAY: readonly PlayItem[] = [
     src: "./play/sprint-2-amelie.gif",
   },
   {
+    id: "type-specimen",
+    title: "Type Specimen",
+    kind: "image",
+    src: "./play/type-specimen.jpg",
+  },
+  {
+    id: "magazine-spread-play",
+    title: "Magazine Spread",
+    kind: "image",
+    src: "./play/magazine-spread.jpg",
+  },
+  {
+    id: "beam",
+    title: "beam",
+    kind: "image",
+    src: "./play/beam.jpg",
+  },
+  {
+    id: "reroute-runoffs",
+    title: "Reroute Runoffs",
+    kind: "image",
+    src: "./play/reroute-runoffs.jpg",
+  },
+  {
     id: "night-market",
     title: "KPDA Night Market Performance",
     kind: "image",

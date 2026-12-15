@@ -46,6 +46,45 @@ function Media({
   return <img src={item.src} alt={alt ?? ""} loading={eager ? "eager" : "lazy"} />;
 }
 
+function Shot({
+  item,
+  index,
+  title,
+  zoomable,
+  eager,
+  onOpen,
+}: {
+  item: ProjectMedia;
+  index: number;
+  title: string;
+  zoomable: boolean;
+  eager?: boolean;
+  onOpen: (i: number) => void;
+}) {
+  const shotZoomable = zoomable && item.span !== "full";
+  return (
+    <figure
+      className={`project-shot${shotZoomable ? " is-zoomable" : ""}${item.span === "full" ? " is-full-span" : ""}`}
+      onClick={shotZoomable ? () => onOpen(index) : undefined}
+      onKeyDown={
+        shotZoomable
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onOpen(index);
+              }
+            }
+          : undefined
+      }
+      role={shotZoomable ? "button" : undefined}
+      tabIndex={shotZoomable ? 0 : undefined}
+      aria-label={shotZoomable ? `View ${title} media fullscreen` : undefined}
+    >
+      <Media item={item} alt={index === 0 ? title : undefined} eager={eager} />
+    </figure>
+  );
+}
+
 // Case study: date/title/description, media gallery (lightbox on tablet+), then Next Project CTA.
 export function Project({ id, onNext }: Props) {
   const project = getProject(id);
@@ -71,12 +110,26 @@ export function Project({ id, onNext }: Props) {
   if (!project) return null;
 
   const nextId = getNextProjectId(id);
-  const zoomable = canLightbox && project.layout !== "full" && project.layout !== "wide";
+  const zoomable =
+    canLightbox &&
+    project.layout !== "full" &&
+    project.layout !== "wide";
   const active = lightbox !== null ? project.media[lightbox] : null;
+  const isSplit = project.layout === "split";
+  const left = isSplit
+    ? project.media
+        .map((item, i) => ({ item, i }))
+        .filter(({ item }) => (item.column ?? "left") === "left")
+    : [];
+  const right = isSplit
+    ? project.media
+        .map((item, i) => ({ item, i }))
+        .filter(({ item }) => item.column === "right")
+    : [];
 
   return (
     <section
-      className={`project${project.layout === "full" ? " is-full" : ""}${project.layout === "wide" ? " is-wide" : ""}${zoomable ? " can-lightbox" : ""}`}
+      className={`project${project.layout === "full" ? " is-full" : ""}${project.layout === "wide" ? " is-wide" : ""}${isSplit ? " is-split" : ""}${zoomable ? " can-lightbox" : ""}`}
       aria-label={project.title}
     >
       <div className="project-copy">
@@ -91,29 +144,48 @@ export function Project({ id, onNext }: Props) {
           </p>
         ))}
       </div>
-      <div className="project-gallery" aria-label={`${project.title} gallery`}>
-        {project.media.map((item, i) => (
-          <figure
-            key={`${item.src}-${i}`}
-            className={`project-shot${zoomable ? " is-zoomable" : ""}`}
-            onClick={zoomable ? () => setLightbox(i) : undefined}
-            onKeyDown={
-              zoomable
-                ? (e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setLightbox(i);
-                    }
-                  }
-                : undefined
-            }
-            role={zoomable ? "button" : undefined}
-            tabIndex={zoomable ? 0 : undefined}
-            aria-label={zoomable ? `View ${project.title} media fullscreen` : undefined}
-          >
-            <Media item={item} alt={i === 0 ? project.title : undefined} eager={i === 0} />
-          </figure>
-        ))}
+      <div className={`project-gallery${isSplit ? " is-split" : ""}`} aria-label={`${project.title} gallery`}>
+        {isSplit ? (
+          <>
+            <div className="project-col">
+              {left.map(({ item, i }) => (
+                <Shot
+                  key={`${item.src}-${i}`}
+                  item={item}
+                  index={i}
+                  title={project.title}
+                  zoomable={zoomable}
+                  eager={i === 0}
+                  onOpen={setLightbox}
+                />
+              ))}
+            </div>
+            <div className="project-col">
+              {right.map(({ item, i }) => (
+                <Shot
+                  key={`${item.src}-${i}`}
+                  item={item}
+                  index={i}
+                  title={project.title}
+                  zoomable={zoomable}
+                  onOpen={setLightbox}
+                />
+              ))}
+            </div>
+          </>
+        ) : (
+          project.media.map((item, i) => (
+            <Shot
+              key={`${item.src}-${i}`}
+              item={item}
+              index={i}
+              title={project.title}
+              zoomable={zoomable}
+              eager={i === 0}
+              onOpen={setLightbox}
+            />
+          ))
+        )}
       </div>
       <div className="project-next-row">
         <button

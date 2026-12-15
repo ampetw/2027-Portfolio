@@ -15,7 +15,7 @@ export const WORK: readonly WorkItem[] = [
   },
   {
     id: "kpda-showcase",
-    title: "KPDA — 2024 Dance Showcase",
+    title: "KPDA Showcase",
     kind: "image",
     src: "./works/kpda-showcase.png",
   },
@@ -27,27 +27,21 @@ export const WORK: readonly WorkItem[] = [
   },
   {
     id: "energi",
-    title: "Energi — probiotic energy shots",
+    title: "Energi",
     kind: "image",
     src: "./works/energi/sky.jpg",
-  },
-  {
-    id: "piano-keys",
-    title: "Piano Keys",
-    kind: "image",
-    src: "./works/piano-keys.png",
   },
   {
     id: "magazine-spread",
     title: "Threaded Heritage: Asia",
     kind: "image",
-    src: "./works/threaded-heritage/poster.jpg",
+    src: "./works/threaded-heritage/cover.jpg",
   },
   {
     id: "fuse-typeface",
-    title: "FUSE",
+    title: "FUSE: Modular Typeface",
     kind: "image",
-    src: "./works/fuse-typeface.png",
+    src: "./works/fuse/specimen.jpg",
   },
 ];
 

@@ -125,6 +125,10 @@
 .play-card {
   pointer-events: none;
 }
+.play.can-lightbox .play-card.is-zoomable {
+  pointer-events: auto;
+  cursor: zoom-in;
+}
 .play-card::before,
 .play .work-card::before {
   content: none;
