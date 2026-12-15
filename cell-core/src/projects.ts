@@ -71,8 +71,11 @@ const DETAILS: Record<
     media: [
       { kind: "image", src: "./works/amelies-world/kumomi.gif" },
       { kind: "image", src: "./works/amelies-world/clarity.gif" },
+      { kind: "image", src: "./works/amelies-world/parfum.gif" },
+      { kind: "image", src: "./works/amelies-world/sunshine.gif" },
+      { kind: "video", src: "./works/amelies-world/damag.mp4" },
+      { kind: "image", src: "./works/amelies-world/colde.gif" },
     ],
-    layout: "wide",
   },
   energi: {
     title: "Energi",
