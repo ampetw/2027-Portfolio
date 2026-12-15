@@ -19,11 +19,21 @@ export function Project({ id, onNext }: Props) {
   const nextId = getNextProjectId(id);
 
   return (
-    <section className="project" aria-label={project.title}>
+    <section
+      className={`project${project.layout === "full" ? " is-full" : ""}${project.layout === "wide" ? " is-wide" : ""}`}
+      aria-label={project.title}
+    >
       <div className="project-copy">
         <p className="project-date">{project.date}</p>
         <h2 className="project-heading">{project.title}</h2>
         <p>{project.description}</p>
+        {project.links?.map((link) => (
+          <p key={link.href} className="project-desc-link">
+            <a href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label}
+            </a>
+          </p>
+        ))}
       </div>
       <div className="project-gallery" aria-label={`${project.title} gallery`}>
         {project.media.map((item, i) => (

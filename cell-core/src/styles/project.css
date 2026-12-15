@@ -49,12 +49,23 @@
   letter-spacing: -0.04em;
   line-height: 1.1;
 }
-.project-copy > p:not(.project-date) {
+.project-copy > p:not(.project-date):not(.project-desc-link) {
   margin: 0;
   font-size: var(--project-body-size);
   font-weight: 500;
   line-height: 1.45;
   letter-spacing: -0.03em;
+}
+.project-desc-link {
+  margin: 14px 0 0;
+  font-size: var(--project-body-size);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+.project-desc-link a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .project-gallery {
@@ -80,11 +91,47 @@
   pointer-events: auto;
 }
 
+/* Full-width media within page margins — e.g. FUSE specimen */
+.project.is-full .project-gallery,
+.project.is-wide .project-gallery {
+  columns: 1;
+}
+.project.is-full .project-shot,
+.project.is-wide .project-shot {
+  margin-bottom: 16px;
+}
+.project.is-full .project-shot img,
+.project.is-full .project-shot video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - var(--project-top) - var(--project-bottom) - 12rem);
+  object-fit: contain;
+  object-position: top center;
+  margin-inline: auto;
+}
+
+/* Slightly inset — visualizer gifs */
+.project.is-wide .project-shot img,
+.project.is-wide .project-shot video {
+  display: block;
+  width: min(100%, 820px);
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
 @media (min-width: 640px) {
   .project-gallery { columns: 2; }
+  .project.is-full .project-gallery,
+  .project.is-wide .project-gallery { columns: 1; }
 }
 @media (min-width: 1100px) {
   .project-gallery { columns: 3; }
+  .project.is-full .project-gallery,
+  .project.is-wide .project-gallery { columns: 1; }
 }
 
 @media (max-width: 900px) {
@@ -103,7 +150,8 @@
   .project-heading {
     font-size: clamp(24px, 7.5vw, 32px);
   }
-  .project-copy > p:not(.project-date) {
+  .project-copy > p:not(.project-date):not(.project-desc-link),
+  .project-desc-link {
     font-size: 13px;
   }
 }

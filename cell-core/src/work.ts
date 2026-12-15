@@ -45,7 +45,7 @@ export const WORK: readonly WorkItem[] = [
   },
   {
     id: "fuse-typeface",
-    title: "FUSE — modular typeface",
+    title: "FUSE",
     kind: "image",
     src: "./works/fuse-typeface.png",
   },

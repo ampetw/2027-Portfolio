@@ -6,17 +6,33 @@ export type ProjectMedia = {
   src: string;
 };
 
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   id: string;
   title: string;
   date: string;
   description: string;
   media: readonly ProjectMedia[];
+  /** Optional links shown under the description (e.g. full video). */
+  links?: readonly ProjectLink[];
+  /** full = page-width specimen; wide = slightly inset (e.g. visualizer gifs). */
+  layout?: "full" | "wide";
 };
 
 const DETAILS: Record<
   string,
-  { title?: string; date: string; description: string; media?: readonly ProjectMedia[] }
+  {
+    title?: string;
+    date: string;
+    description: string;
+    media?: readonly ProjectMedia[];
+    links?: readonly ProjectLink[];
+    layout?: "full" | "wide";
+  }
 > = {
   "jumbotron-1": {
     title: "LA Sparks: Ube Theme Night Branding",
@@ -43,9 +59,20 @@ const DETAILS: Record<
   },
   "amelies-world": {
     title: "Music Visualizer: Amelie's World",
-    date: "2025",
+    date: "June 2026",
     description:
-      "An interactive music visualizer exploring rhythm, color, and motion as a personal creative world.",
+      "A music visualizer that explores the emotions I feel based on a curated playlist of some my favorite songs. Special thanks to the Ordinary People Studio and the University of Tennessee School of Design for hosting this workshop.",
+    links: [
+      {
+        label: "Link to Full Video",
+        href: "https://youtu.be/95krtLKLwNE?si=dBg8u0K1q87kmj-d",
+      },
+    ],
+    media: [
+      { kind: "image", src: "./works/amelies-world/kumomi.gif" },
+      { kind: "image", src: "./works/amelies-world/clarity.gif" },
+    ],
+    layout: "wide",
   },
   energi: {
     title: "Energi",
@@ -72,10 +99,11 @@ const DETAILS: Record<
       "Editorial layout exploration for a magazine spread, balancing photography, type, and pacing across the page.",
   },
   "fuse-typeface": {
-    title: "FUSE — modular typeface",
-    date: "2025",
+    title: "FUSE",
+    date: "March 2025",
     description:
       "FUSE is a modular typeface system built from interlocking forms—flexible, graphic, and designed for bold display use.",
+    layout: "full",
   },
 };
 
@@ -96,6 +124,8 @@ export const PROJECTS: Record<string, Project> = Object.fromEntries(
         date: detail?.date ?? "2025",
         description: detail?.description ?? item.title,
         media: detail?.media ?? mediaFromWork(item.id),
+        links: detail?.links,
+        layout: detail?.layout,
       } satisfies Project,
     ];
   }),
