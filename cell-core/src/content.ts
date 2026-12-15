@@ -12,7 +12,7 @@ export const CONTENT = {
   about:
     "I’m a junior majoring in graphic design and minoring in geography and industrial design @ UTK! I’m interested in exploring the intersection between, culture, design, and identity. Currently, I’m a freelancer for multicultural organizations around the University of Tennessee and work as a staff designer for the Daily Beacon. Outside of design, you can find me playing the piano, working out, and baking matcha cookies!",
   links: [
-    { label: "kzk571@vols.utk.edu", href: "mailto:kzk571@vols.utk.edu" },
+    { label: "ameliegail.carrillo@gmail.com", href: "mailto:ameliegail.carrillo@gmail.com" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ameliecarrillo" },
     { label: "Resume", href: "./about/Amelie_Carrillo_Resume.pdf" },
   ],
