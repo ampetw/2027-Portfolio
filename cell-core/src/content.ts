@@ -7,10 +7,17 @@ export const CONTENT = {
     { label: "Play", href: "#play" },
     { label: "About", href: "#about" },
   ],
-  copy: "I am a multidisciplinary graphic design student interested in exploring different ways culture can connect with design and exploring different ways to create meaningful experiences!",
+  copy: "I'm a multidisciplinary designer interested in exploring different ways culture connects with design to create meaningful experiences!",
   aboutHeading: "Hi! I’m Amelie",
   about:
-    "I’m a junior majoring in graphic design and minoring in geography and industrial design @ UTK! I’m interested in exploring the intersection between, culture, design, and identity. Currently, I’m a freelancer for multicultural organizations around the University of Tennessee and work as a staff designer for the Daily Beacon. Outside of design, you can find me playing the piano, working out, and baking matcha cookies!",
+    "I’m a junior majoring in graphic design and minoring in geography and industrial design at the University of Tennessee! I’m interested in exploring the intersection of culture, design, and identity. My design philosophy revolves around curiosity and experimentation. I enjoy exploring new ideas, combining my unrelated interests, and stepping outside my comfort zone to see where the creative process takes me.\n\nCurrently, I freelance for multicultural organizations around the University of Tennessee and work as a Staff Designer for the Daily Beacon. Outside of design, you can find me playing the piano, working out, and baking matcha cookies!",
+  listening: {
+    label: "What song I'm currently listening to:",
+    title: "Cheer Me On",
+    artist: "Malcolm Todd",
+    cover: "./about/cheer-me-on.jpg",
+    href: "https://www.youtube.com/watch?v=BtJ7iWv2Mu0",
+  },
   links: [
     { label: "ameliegail.carrillo@gmail.com", href: "mailto:ameliegail.carrillo@gmail.com" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ameliecarrillo" },
