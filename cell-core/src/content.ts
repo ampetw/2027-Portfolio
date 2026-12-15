@@ -20,6 +20,7 @@ export const CONTENT = {
   },
   links: [
     { label: "ameliegail.carrillo@gmail.com", href: "mailto:ameliegail.carrillo@gmail.com" },
+    { label: "Instagram", href: "https://www.instagram.com/ampetw/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/ameliecarrillo" },
     { label: "Resume", href: "./about/Amelie_Carrillo_Resume.pdf" },
   ],
