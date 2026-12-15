@@ -1,0 +1,109 @@
+/* Project case study — copy first, then all photos in a gallery below. */
+
+.project {
+  --project-top: calc(var(--pad) + 72px + var(--safe-top));
+  --project-bottom: calc(var(--pad) + 40px + var(--safe-bottom));
+  --project-heading-size: clamp(32px, 3.6vw, 56px);
+  --project-body-size: clamp(15px, 1.35vw, 20px);
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding:
+    var(--project-top)
+    calc(var(--pad) + var(--safe-right))
+    var(--project-bottom)
+    calc(var(--pad) + var(--safe-left));
+  background: transparent;
+  animation: projectIn .7s var(--ease-out) both;
+}
+@keyframes projectIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.project-copy {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 0 clamp(28px, 4vw, 48px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.project-date {
+  margin: 0 0 10px;
+  font-size: clamp(13px, 1.15vw, 16px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  opacity: 0.85;
+}
+.project-heading {
+  margin: 0 0 16px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--project-heading-size);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.project-copy > p:not(.project-date) {
+  margin: 0;
+  font-size: var(--project-body-size);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+}
+
+.project-gallery {
+  columns: 1;
+  column-gap: 16px;
+}
+.project-shot {
+  break-inside: avoid;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.project-shot img,
+.project-shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.project-next {
+  margin-top: clamp(12px, 2vw, 28px);
+  pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+  .project-gallery { columns: 2; }
+}
+@media (min-width: 1100px) {
+  .project-gallery { columns: 3; }
+}
+
+@media (max-width: 900px) {
+  .project-heading {
+    font-size: clamp(28px, 5.5vw, 40px);
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .project {
+    --project-top: calc(var(--pad) + 56px + var(--safe-top));
+    padding-left: calc(20px + var(--safe-left));
+    padding-right: calc(20px + var(--safe-right));
+  }
+  .project-heading {
+    font-size: clamp(24px, 7.5vw, 32px);
+  }
+  .project-copy > p:not(.project-date) {
+    font-size: 13px;
+  }
+}

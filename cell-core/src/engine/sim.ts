@@ -196,14 +196,15 @@ export function createSim(rnd: () => number, reduced: boolean, input: Input) {
   function step(dt: number, rawDt: number, now: number, W: number, H: number): number {
     const burst = (!ambient && (input.holdKey || input.holdPtr)) ? 1 : 0;
     burstS += (burst - burstS) * (1 - Math.exp(-dt * (burst ? 3.2 : 1.6)));
-    heartS += ((form === 0 ? 1 : 0) - heartS) * (1 - Math.exp(-dt * 2.8));
+    // heart tint only on the home formation; fade it away in ambient page mode
+    heartS += (((!ambient && form === 0) ? 1 : 0) - heartS) * (1 - Math.exp(-dt * 2.8));
     time += dt; age += dt;
     partT += dt * (1 + 5 * burstS);
 
     const cam = placeCamera(rawDt, W, H);
     const { aspect, tanH, eye, focus, R, shiftX, shiftY, r, u, f } = cam;
 
-    /* ambient work-page mode: only background particles keep moving */
+    /* ambient pages: hide heart/flower spheres; keep orbiting sparkles + dust only */
     if (ambient) {
       S.aspect = aspect; S.tanH = tanH; S.eye = eye; S.focus = focus; S.R = R; S.burst = burstS;
       S.time = time; S.partT = partT; S.showSpheres = false; S.heart = heartS;

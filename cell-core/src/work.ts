@@ -9,9 +9,9 @@ export type WorkItem = {
 export const WORK: readonly WorkItem[] = [
   {
     id: "jumbotron-1",
-    title: "LA Sparks — jumbotron animation",
+    title: "LA Sparks: Ube Theme Night Branding",
     kind: "video",
-    src: "./works/jumbotron-animation-1.mp4",
+    src: "./works/ube-night/jumbotron.mp4",
   },
   {
     id: "kpda-showcase",
@@ -21,7 +21,7 @@ export const WORK: readonly WorkItem[] = [
   },
   {
     id: "amelies-world",
-    title: "Amelie's World",
+    title: "Music Visualizer: Amelie's World",
     kind: "video",
     src: "./works/amelies-world.mp4",
   },
@@ -29,7 +29,7 @@ export const WORK: readonly WorkItem[] = [
     id: "energi",
     title: "Energi — probiotic energy shots",
     kind: "image",
-    src: "./works/energi-sky.jpg",
+    src: "./works/energi/sky.jpg",
   },
   {
     id: "piano-keys",

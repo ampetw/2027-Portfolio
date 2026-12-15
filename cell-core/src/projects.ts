@@ -1,0 +1,113 @@
+import { WORK } from "./work";
+
+// Case-study pages opened from the work grid (one per Work item).
+export type ProjectMedia = {
+  kind: "image" | "video";
+  src: string;
+};
+
+export type Project = {
+  id: string;
+  title: string;
+  date: string;
+  description: string;
+  media: readonly ProjectMedia[];
+};
+
+const DETAILS: Record<
+  string,
+  { title?: string; date: string; description: string; media?: readonly ProjectMedia[] }
+> = {
+  "jumbotron-1": {
+    title: "LA Sparks: Ube Theme Night Branding",
+    date: "October 2026",
+    description:
+      "Theme night branding the Los Angeles Sparks that celebrates ube, a popular ingredient used in Filipino cuisine, and the Filipino community within Los Angeles.",
+    media: [
+      { kind: "image", src: "./works/ube-night/wordmarks.jpg" },
+      { kind: "video", src: "./works/ube-night/jumbotron.mp4" },
+      { kind: "video", src: "./works/ube-night/banner.mp4" },
+      { kind: "image", src: "./works/ube-night/jersey.jpg" },
+      { kind: "image", src: "./works/ube-night/shirts.jpg" },
+      { kind: "image", src: "./works/ube-night/plate.jpg" },
+      { kind: "image", src: "./works/ube-night/stickers.jpg" },
+      { kind: "image", src: "./works/ube-night/boba.jpg" },
+      { kind: "image", src: "./works/ube-night/cookie.jpg" },
+    ],
+  },
+  "kpda-showcase": {
+    title: "KPDA — 2024 Dance Showcase",
+    date: "2024",
+    description:
+      "Poster and identity work for the KPDA 2024 Dance Showcase, pairing bold type with performance energy.",
+  },
+  "amelies-world": {
+    title: "Music Visualizer: Amelie's World",
+    date: "2025",
+    description:
+      "An interactive music visualizer exploring rhythm, color, and motion as a personal creative world.",
+  },
+  energi: {
+    title: "Energi",
+    date: "August 2026",
+    description:
+      "Energi is a probiotic energy shot marketed towards health-conscious college students with design inspired by probiotic forms.",
+    media: [
+      { kind: "image", src: "./works/energi/labels.png" },
+      { kind: "image", src: "./works/energi/sky.jpg" },
+      { kind: "image", src: "./works/energi/lawn.jpg" },
+      { kind: "image", src: "./works/energi/grass.jpg" },
+    ],
+  },
+  "piano-keys": {
+    title: "Piano Keys",
+    date: "2025",
+    description:
+      "A typographic and illustrative study inspired by piano keys—pattern, rhythm, and musical structure.",
+  },
+  "magazine-spread": {
+    title: "Magazine Spread",
+    date: "2025",
+    description:
+      "Editorial layout exploration for a magazine spread, balancing photography, type, and pacing across the page.",
+  },
+  "fuse-typeface": {
+    title: "FUSE — modular typeface",
+    date: "2025",
+    description:
+      "FUSE is a modular typeface system built from interlocking forms—flexible, graphic, and designed for bold display use.",
+  },
+};
+
+function mediaFromWork(id: string): ProjectMedia[] {
+  const item = WORK.find((w) => w.id === id);
+  if (!item) return [];
+  return [{ kind: item.kind, src: item.src }];
+}
+
+export const PROJECTS: Record<string, Project> = Object.fromEntries(
+  WORK.map((item) => {
+    const detail = DETAILS[item.id];
+    return [
+      item.id,
+      {
+        id: item.id,
+        title: detail?.title ?? item.title,
+        date: detail?.date ?? "2025",
+        description: detail?.description ?? item.title,
+        media: detail?.media ?? mediaFromWork(item.id),
+      } satisfies Project,
+    ];
+  }),
+);
+
+export function getProject(id: string): Project | undefined {
+  return PROJECTS[id];
+}
+
+/** Next work piece in grid order (wraps around). */
+export function getNextProjectId(id: string): string {
+  const i = WORK.findIndex((w) => w.id === id);
+  if (i < 0) return WORK[0]?.id ?? id;
+  return WORK[(i + 1) % WORK.length]!.id;
+}

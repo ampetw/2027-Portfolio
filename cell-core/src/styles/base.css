@@ -31,6 +31,12 @@ body.work {
 body.about {
   overflow: hidden;
 }
+@media (max-width: 900px) {
+  body.about {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
 
 #root {
   position: relative;
