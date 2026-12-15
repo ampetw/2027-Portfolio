@@ -53,9 +53,15 @@ const DETAILS: Record<
   },
   "kpda-showcase": {
     title: "KPDA — 2024 Dance Showcase",
-    date: "2024",
+    date: "April 2026",
     description:
-      "Poster and identity work for the KPDA 2024 Dance Showcase, pairing bold type with performance energy.",
+      "Branding for the University of Tennessee's K-pop Dance Association's (KPDA) dance showcase including visual elements inspired by songs Tricky House by Xikers and God's Menu by Stray Kids.",
+    media: [
+      { kind: "image", src: "./works/kpda-showcase.png" },
+      { kind: "image", src: "./works/kpda/flyer.jpg" },
+      { kind: "image", src: "./works/kpda/shirts.jpg" },
+      { kind: "video", src: "./works/kpda/recording.mp4" },
+    ],
   },
   "amelies-world": {
     title: "Music Visualizer: Amelie's World",
@@ -96,10 +102,15 @@ const DETAILS: Record<
       "A typographic and illustrative study inspired by piano keys—pattern, rhythm, and musical structure.",
   },
   "magazine-spread": {
-    title: "Magazine Spread",
+    title: "Threaded Heritage: Asia",
     date: "2025",
     description:
-      "Editorial layout exploration for a magazine spread, balancing photography, type, and pacing across the page.",
+      "An editorial magazine exploring Asian American identity and reconnecting with cultural roots through collage, photography, and layered typography.",
+    media: [
+      { kind: "image", src: "./works/threaded-heritage/poster.jpg" },
+      { kind: "image", src: "./works/threaded-heritage/cover.jpg" },
+      { kind: "image", src: "./works/threaded-heritage/newspaper.gif" },
+    ],
   },
   "fuse-typeface": {
     title: "FUSE",

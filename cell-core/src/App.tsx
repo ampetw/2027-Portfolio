@@ -88,7 +88,7 @@ export default function App() {
       {page === "play" && <Play />}
       {page === "about" && <About />}
       {page === "project" && projectId && (
-        <Project id={projectId} onNext={openProject} />
+        <Project key={projectId} id={projectId} onNext={openProject} />
       )}
     </>
   );

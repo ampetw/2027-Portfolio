@@ -39,9 +39,9 @@ export const WORK: readonly WorkItem[] = [
   },
   {
     id: "magazine-spread",
-    title: "Magazine Spread",
+    title: "Threaded Heritage: Asia",
     kind: "image",
-    src: "./works/magazine-spread.jpg",
+    src: "./works/threaded-heritage/poster.jpg",
   },
   {
     id: "fuse-typeface",
