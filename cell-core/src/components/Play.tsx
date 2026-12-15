@@ -1,5 +1,6 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { PLAY, type PlayItem } from "../play";
+import { Lightbox } from "./Lightbox";
 
 function subscribeMinWidth640(onChange: () => void) {
   const mq = window.matchMedia("(min-width: 640px)");
@@ -42,24 +43,12 @@ function PlayMedia({
 // Same column grid as Work, without hover title overlays. Lightbox on tablet / laptop+.
 export function Play() {
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const lastLightbox = useRef(0);
   const canLightbox = useSyncExternalStore(subscribeMinWidth640, getMinWidth640, () => false);
-  const active = lightbox !== null ? PLAY[lightbox] : null;
+  const closeLightbox = useCallback(() => setLightbox(null), []);
 
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-    };
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.body.classList.add("lightbox-open");
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      document.body.classList.remove("lightbox-open");
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [lightbox]);
+  if (lightbox !== null) lastLightbox.current = lightbox;
+  const active = PLAY[lightbox ?? lastLightbox.current];
 
   return (
     <section
@@ -91,33 +80,9 @@ export function Play() {
         ))}
       </div>
 
-      {active && (
-        <div
-          className="project-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Fullscreen media"
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            className="project-lightbox-close"
-            aria-label="Close fullscreen"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightbox(null);
-            }}
-          >
-            X
-          </button>
-          <div
-            className="project-lightbox-frame"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <PlayMedia item={active} eager />
-          </div>
-        </div>
-      )}
+      <Lightbox open={lightbox !== null} onClose={closeLightbox}>
+        {active ? <PlayMedia item={active} eager /> : null}
+      </Lightbox>
     </section>
   );
 }

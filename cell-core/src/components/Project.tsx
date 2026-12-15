@@ -1,5 +1,6 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { getNextProjectId, getProject, type ProjectMedia } from "../projects";
+import { Lightbox } from "./Lightbox";
 
 function subscribeMinWidth640(onChange: () => void) {
   const mq = window.matchMedia("(min-width: 640px)");
@@ -89,32 +90,20 @@ function Shot({
 export function Project({ id, onNext }: Props) {
   const project = getProject(id);
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const lastLightbox = useRef(0);
   const canLightbox = useSyncExternalStore(subscribeMinWidth640, getMinWidth640, () => false);
-
-  useEffect(() => {
-    if (lightbox === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightbox(null);
-    };
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.body.classList.add("lightbox-open");
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      document.body.classList.remove("lightbox-open");
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [lightbox]);
+  const closeLightbox = useCallback(() => setLightbox(null), []);
 
   if (!project) return null;
+
+  if (lightbox !== null) lastLightbox.current = lightbox;
 
   const nextId = getNextProjectId(id);
   const zoomable =
     canLightbox &&
     project.layout !== "full" &&
     project.layout !== "wide";
-  const active = lightbox !== null ? project.media[lightbox] : null;
+  const active = project.media[lightbox ?? lastLightbox.current];
   const isSplit = project.layout === "split";
   const left = isSplit
     ? project.media
@@ -199,33 +188,9 @@ export function Project({ id, onNext }: Props) {
         </button>
       </div>
 
-      {active && (
-        <div
-          className="project-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Fullscreen media"
-          onClick={() => setLightbox(null)}
-        >
-          <button
-            type="button"
-            className="project-lightbox-close"
-            aria-label="Close fullscreen"
-            onClick={(e) => {
-              e.stopPropagation();
-              setLightbox(null);
-            }}
-          >
-            X
-          </button>
-          <div
-            className="project-lightbox-frame"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Media item={active} alt={project.title} eager />
-          </div>
-        </div>
-      )}
+      <Lightbox open={lightbox !== null} onClose={closeLightbox}>
+        {active ? <Media item={active} alt={project.title} eager /> : null}
+      </Lightbox>
     </section>
   );
 }

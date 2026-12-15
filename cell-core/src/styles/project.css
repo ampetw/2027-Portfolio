@@ -135,11 +135,31 @@ body.lightbox-open .chrome {
   background: color-mix(in srgb, var(--cream) 72%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  animation: lightboxIn .25s var(--ease-out) both;
+  animation: lightboxIn .45s var(--ease-io) both;
+}
+.project-lightbox.is-leaving {
+  animation: lightboxOut .42s var(--ease-io) both;
+  pointer-events: none;
 }
 @keyframes lightboxIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes lightboxOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(36px);
+  }
 }
 .project-lightbox-close {
   position: absolute;
@@ -154,12 +174,28 @@ body.lightbox-open .chrome {
   line-height: 1;
   color: var(--ink);
   pointer-events: auto;
+  animation: lightboxIn .45s var(--ease-io) both;
+}
+.project-lightbox.is-leaving .project-lightbox-close,
+.project-lightbox.is-leaving .project-lightbox-frame {
+  animation: lightboxOut .42s var(--ease-io) both;
 }
 .project-lightbox-frame {
   max-width: min(1100px, 100%);
   max-height: calc(100dvh - 120px);
   width: auto;
   height: auto;
+  animation: lightboxFrameIn .5s var(--ease-io) both;
+}
+@keyframes lightboxFrameIn {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .project-lightbox-frame img,
 .project-lightbox-frame video {
