@@ -14,6 +14,12 @@ export const PLAY: readonly PlayItem[] = [
     src: "./play/sprint-2-amelie.gif",
   },
   {
+    id: "protein-graphic",
+    title: "Protein Graphic",
+    kind: "image",
+    src: "./play/protein-graphic.png",
+  },
+  {
     id: "type-specimen",
     title: "Type Specimen",
     kind: "image",

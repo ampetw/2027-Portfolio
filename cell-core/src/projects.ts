@@ -103,7 +103,7 @@ const DETAILS: Record<
     title: "Threaded Heritage: Asia",
     date: "2025",
     description:
-      "An editorial magazine exploring Asian American identity and reconnecting with cultural roots through collage, photography, and layered typography.",
+      "Threaded Heritage is a multicultural fashion newspaper exploring trends, events, and cultural conversations across Asia. Red highlighted annotations within each article emphasize key takeaways, making information more accessible and engaging for younger readers.",
     layout: "split",
     media: [
       { kind: "image", src: "./works/threaded-heritage/cover.jpg", column: "left" },
