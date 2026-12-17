@@ -26,6 +26,12 @@ export const PLAY: readonly PlayItem[] = [
     src: "./play/type-specimen.jpg",
   },
   {
+    id: "langmuir-cover",
+    title: "Langmuir Cover",
+    kind: "image",
+    src: "./play/langmuir-cover.jpg",
+  },
+  {
     id: "magazine-spread-play",
     title: "Magazine Spread",
     kind: "image",
